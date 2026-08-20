@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="خدمة ميكانيكي متنقل وإصلاح إطارات السيارات في موقعك بسرعة واحترافية">
+  <title>أوتو لاكشري | ميكانيكي متنقل وإصلاح إطارات</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f4d675;
+      --black: #070707;
+      --black-2: #101010;
+      --dark: #151515;
+      --gray: #a9a9a9;
+      --white: #ffffff;
+      --green: #25d366;
+      --red: #e63946;
+      --border: rgba(212,175,55,.18);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(212,175,55,.08), transparent 30%),
+        radial-gradient(circle at 10% 60%, rgba(212,175,55,.05), transparent 30%),
+        var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    /* شاشة التحميل */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #050505;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .7s ease;
+    }
+
+    .loader-box {
+      text-align: center;
+    }
+
+    .loader-logo {
+      width: 80px;
+      height: 80px;
+      margin: auto;
+      border: 2px solid rgba(212,175,55,.25);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      position: relative;
+    }
+
+    .loader-logo::after {
+      content: "A";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .loader-box p {
+      margin-top: 18px;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* شريط علوي */
+    .topbar {
+      background: #050505;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 9px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .topbar span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #32d583;
+      box-shadow: 0 0 12px #32d583;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .4; transform: scale(.7); }
+    }
+
+    /* الهيدر */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(7,7,7,.82);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    nav {
+      width: min(1200px, 92%);
+      margin: auto;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 0 25px rgba(212,175,55,.12);
+    }
+
+    .logo-text strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: .5px;
+    }
+
+    .logo-text small {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ccc;
+      font-size: 13px;
+      transition: .3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -9px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: .3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-call {
+      background: linear-gradient(135deg, #e2c35b, #a77b13);
+      color: #080808;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 900;
+      transition: .3s;
+      white-space: nowrap;
+    }
+
+    .nav-call:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(212,175,55,.2);
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid #333;
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 88vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(7,7,7,.98) 0%, rgba(7,7,7,.86) 42%, rgba(7,7,7,.45) 100%),
+        radial-gradient(circle at 75% 45%, rgba(212,175,55,.12), transparent 35%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 1px solid rgba(212,175,55,.1);
+      border-radius: 50%;
+      left: -180px;
+      bottom: -250px;
+      box-shadow:
+        0 0 0 60px rgba(212,175,55,.025),
+        0 0 0 120px rgba(212,175,55,.018);
+      z-index: -1;
+    }
+
+    .hero-content {
+      width: min(1200px, 92%);
+      margin: auto;
+      padding: 80px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-light);
+      border: 1px solid rgba(212,175,55,.25);
+      background: rgba(212,175,55,.06);
+      padding: 8px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      margin-bottom: 24px;
+      animation: fadeUp .8s ease both;
+    }
+
+    .hero h1 {
+      max-width: 780px;
+      font-size: clamp(38px, 6vw, 78px);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -2px;
+      animation: fadeUp .8s .1s ease both;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      text-shadow: 0 0 35px rgba(212,175,55,.15);
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin-top: 24px;
+      color: #b5b5b5;
+      font-size: 16px;
+      line-height: 2;
+      animation: fadeUp .8s .2s ease both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 32px;
+      animation: fadeUp .8s .3s ease both;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 15px 25px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: .35s;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f1d36c, #b58920);
+      color: #080808;
+      box-shadow: 0 10px 35px rgba(212,175,55,.14);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(212,175,55,.24);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,.025);
+      color: white;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 35px;
+      margin-top: 50px;
+      animation: fadeUp .8s .4s ease both;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold);
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .stat span {
+      color: #777;
+      font-size: 10px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* أقسام عامة */
+    section {
+      padding: 100px 0;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 55px;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 45px);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: #888;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    /* الخدمات */
+    .services {
+      background: linear-gradient(180deg, #0a0a0a, #101010);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 20px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+      transition: .4s;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: var(--gold);
+      filter: blur(80px);
+      opacity: 0;
+      transition: .4s;
+      top: -40px;
+      right: -40px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(212,175,55,.4);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card:hover::before {
+      opacity: .12;
+    }
+
+    .service-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      color: var(--gold);
+      background: rgba(212,175,55,.08);
+      border: 1px solid rgba(212,175,55,.14);
+      margin-bottom: 23px;
+      transition: .4s;
+    }
+
+    .service-card:hover .service-icon {
+      transform: rotate(-7deg) scale(1.08);
+      background: rgba(212,175,55,.14);
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: #858585;
+      line-height: 1.9;
+      font-size: 12px;
+    }
+
+    .service-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* لماذا نحن */
+    .why {
+      background: #080808;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .luxury-box {
+      min-height: 420px;
+      border-radius: 25px;
+      border: 1px solid rgba(212,175,55,.15);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(212,175,55,.13), transparent 32%),
+        linear-gradient(145deg, #171717, #090909);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wheel {
+      width: 240px;
+      height: 240px;
+      border: 22px solid #252525;
+      border-top-color: var(--gold);
+      border-right-color: #6f5b1c;
+      border-radius: 50%;
+      animation: wheelRotate 15s linear infinite;
+      box-shadow:
+        0 0 0 10px #111,
+        0 0 50px rgba(212,175,55,.1);
+    }
+
+    .wheel::after {
+      content: "";
+      position: absolute;
+      width: 65px;
+      height: 65px;
+      border: 10px solid #333;
+      border-radius: 50%;
+      background: #080808;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes wheelRotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .why-content h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.35;
+      margin-bottom: 20px;
+    }
+
+    .why-content h2 span {
+      color: var(--gold);
+    }
+
+    .why-content > p {
+      color: #888;
+      line-height: 2;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .feature {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .check {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #111;
+      background: var(--gold);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .feature span {
+      color: #777;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    /* خطوات الخدمة */
+    .steps {
+      background: linear-gradient(180deg, #101010, #080808);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 28px 18px;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 18px;
+      background: rgba(255,255,255,.02);
+      position: relative;
+      transition: .35s;
+    }
+
+    .step:hover {
+      transform: translateY(-7px);
+      border-color: rgba(212,175,55,.3);
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      color: #777;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 40px 0 100px;
+    }
+
+    .cta-box {
+      padding: 60px 50px;
+      border-radius: 25px;
+      border: 1px solid rgba(212,175,55,.22);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212,175,55,.13), transparent 30%),
+        linear-gradient(135deg, #181818, #090909);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(25px, 4vw, 40px);
+      font-weight: 900;
+    }
+
+    .cta-box p {
+      color: #888;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* الفوتر */
+    footer {
+      background: #050505;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 45px 0 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    footer h3 {
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    footer p,
+    footer a {
+      color: #707070;
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    footer a {
+      display: block;
+      transition: .3s;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+      transform: translateX(-3px);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.05);
+      margin-top: 35px;
+      padding-top: 20px;
+      color: #555;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    /* أزرار عائمة */
+    .floating {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .float-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      transition: .3s;
+      position: relative;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.1) translateY(-3px);
+    }
+
+    .whatsapp {
+      background: var(--green);
+    }
+
+    .phone {
+      background: #222;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      background: rgba(0,0,0,.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: .3s;
+    }
+
+    .modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      width: min(540px, 100%);
+      background:
+        radial-gradient(circle at 90% 0%, rgba(212,175,55,.12), transparent 35%),
+        #111;
+      border: 1px solid rgba(212,175,55,.25);
+      border-radius: 24px;
+      padding: 32px;
+      transform: translateY(20px);
+      transition: .4s;
+      box-shadow: 0 30px 80px rgba(0,0,0,.7);
+      position: relative;
+    }
+
+    .modal.active .modal-box {
+      transform: translateY(0);
+    }
+
+    .close-modal {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: 1px solid #333;
+      background: #181818;
+      color: white;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .close-modal:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .modal-title {
+      margin-bottom: 8px;
+      font-size: 23px;
+      font-weight: 900;
+    }
+
+    .modal-subtitle {
+      color: #777;
+      font-size: 11px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #aaa;
+      font-size: 11px;
+      margin-bottom: 7px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #090909;
+      border: 1px solid #292929;
+      color: white;
+      border-radius: 11px;
+      padding: 13px 14px;
+      outline: none;
+      font-size: 12px;
+      transition: .3s;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212,175,55,.06);
+    }
+
+    textarea.form-control {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 7000;
+      background: #171717;
+      border: 1px solid rgba(212,175,55,.3);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 12px;
+      font-size: 12px;
+      box-shadow: var(--shadow);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: .4s;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* زر العودة للأعلى */
+    #topBtn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid #292929;
+      background: rgba(10,10,10,.8);
+      color: var(--gold);
+      cursor: pointer;
+      z-index: 800;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    #topBtn.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links {
+        position: absolute;
+        top: 78px;
+        right: 4%;
+        left: 4%;
+        background: rgba(12,12,12,.98);
+        border: 1px solid #292929;
+        border-radius: 15px;
+        padding: 18px;
+        flex-direction: column;
+        gap: 16px;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-call {
+        display: none;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        justify-content: center;
+      }
+
+      .topbar span:first-child {
+        display: none;
+      }
+
+      nav {
+        min-height: 70px;
+      }
+
+      .hero {
+        min-height: 80vh;
+      }
+
+      .hero-content {
+        padding: 65px 0;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 13px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .service-grid,
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .luxury-box {
+        min-height: 300px;
+      }
+
+      .wheel {
+        width: 180px;
+        height: 180px;
+        border-width: 17px;
+      }
+
+      .cta-box {
+        padding: 35px 25px;
+      }
+
+      .cta-buttons {
+        width: 100%;
+      }
+
+      .cta-buttons .btn {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .floating {
+        left: 12px;
+        bottom: 12px;
+      }
+
+      .float-btn {
+        width: 48px;
+        height: 48px;
+      }
+
+      #topBtn {
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- شاشة التحميل -->
+  <div id="loader">
+    <div class="loader-box">
+      <div class="loader-logo"></div>
+      <p>جاري تجهيز خدمة أوتو لاكشري...</p>
+    </div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <div class="topbar">
+    <span>
+      <i class="status-dot"></i>
+      متاحون لخدمتك على مدار الساعة
+    </span>
+    <span>خدمة متنقلة تصل إليك أينما كنت</span>
+  </div>
+
+  <!-- القائمة -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">
+        <div class="logo-icon">A</div>
+        <div class="logo-text">
+          <strong>أوتو لاكشري</strong>
+          <small>AUTO LUXURY</small>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#why">لماذا نحن</a></li>
+        <li><a href="#steps">كيف نعمل</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+
+      <a class="nav-call" href="tel:+966575516090">
+        ☎ اتصل الآن
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+    </nav>
+  </header>
+
+  <!-- الرئيسية -->
+  <main id="home">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge">
+          <span class="status-dot"></span>
+          خدمة سيارات متنقلة باحترافية عالية
+        </div>
+
+        <h1>
+          سيارتك تعطلت؟
+          <br>
+          <span>نحن نصل إليك.</span>
+        </h1>
+
+        <p>
+          ميكانيكي متنقل وإصلاح إطارات للسيارات في موقعك.
+          خدمة سريعة، احترافية، وموثوقة دون الحاجة إلى سحب سيارتك إلى الورشة.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-gold" onclick="openModal()">
+            🚗 اطلب خدمة الآن
+          </button>
+
+          <a class="btn btn-outline" href="https://wa.me/966575516090" target="_blank">
+            💬 تواصل عبر واتساب
+          </a>
+
+          <a class="btn btn-outline" href="tel:+966575516090">
+            ☎ اتصال مباشر
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>جاهزية للخدمة</span>
+          </div>
+          <div class="stat">
+            <strong>سريع</strong>
+            <span>استجابة ميدانية</span>
+          </div>
+          <div class="stat">
+            <strong>احترافي</strong>
+            <span>فنيون متخصصون</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخدمات -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">خدماتنا</div>
+          <h2>حلول متكاملة لسيارتك</h2>
+          <p>
+            مهما كانت المشكلة، نساعدك في التعامل معها ميدانياً بأسرع وقت ممكن.
+          </p>
+        </div>
+
+        <div class="service-grid">
+
+          <div class="service-card">
+            <div class="service-icon">🔧</div>
+            <h3>ميكانيكي متنقل</h3>
+            <p>
+              فحص الأعطال وإجراء الإصلاحات الأساسية في موقع سيارتك دون الحاجة للذهاب إلى الورشة.
+            </p>
+            <a href="#" class="service-link" onclick="openModal();return false;">اطلب الخدمة ←</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🛞</div>
+            <h3>إصلاح الإطارات</h3>
+            <p>
+              معالجة مشاكل الإطارات وتغيير الإطار عند الحاجة بسرعة واحترافية.
+            </p>
+            <a href="#" class="service-link" onclick="openModal();return false;">اطلب الخدمة ←</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🔋</div>
+            <h3>اشتراك بطارية</h3>
+            <p>
+              سيارتك لا تعمل بسبب البطارية؟ نصل إليك ونساعدك على تشغيل السيارة.
+            </p>
+            <a href="#" class="service-link" onclick="openModal();return false;">اطلب الخدمة ←</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3>فحص كهرباء السيارة</h3>
+            <p>
+              تشخيص المشكلات الكهربائية الأساسية وفحص الأنظمة المرتبطة بتشغيل السيارة.
+            </p>
+            <a href="#" class="service-link" onclick="openModal();return false;">اطلب الخدمة ←</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🛢️</div>
+            <h3>خدمات المحرك</h3>
+            <p>
+              المساعدة في مشاكل المحرك والفحص الأولي للأعطال التي تظهر أثناء القيادة.
+            </p>
+            <a href="#" class="service-link" onclick="openModal();return false;">اطلب الخدمة ←</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">🚘</div>
+            <h3>خدمة طوارئ للسيارات</h3>
+            <p>
+              تعرضت سيارتك لعطل مفاجئ؟ تواصل معنا وسنساعدك في أسرع وقت متاح.
+            </p>
+            <a href="#" class="service-link" onclick="openModal();return false;">اطلب الخدمة ←</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- لماذا نحن -->
+    <section class="why" id="why">
+      <div class="container">
+        <div class="why-grid">
+
+          <div class="luxury-box">
+            <div class="wheel"></div>
+          </div>
+
+          <div class="why-content">
+            <div class="section-label">لماذا أوتو لاكشري؟</div>
+            <h2>
+              خدمة سيارات
+              <span>بمستوى مختلف.</span>
+            </h2>
+
+            <p>
+              هدفنا أن تحصل على مساعدة احترافية في موقعك بأقل وقت ممكن،
+              مع تجربة سهلة من لحظة طلب الخدمة وحتى انتهاء المهمة.
+            </p>
+
+            <div class="features">
+
+              <div class="feature">
+                <div class="check">✓</div>
+                <div>
+                  <strong>خدمة متنقلة</strong>
+                  <span>نصل إليك بدلاً من أن تبحث عن ورشة.</span>
+                </div>
+              </div>
+
+              <div class="feature">
+                <div class="check">✓</div>
+                <div>
+                  <strong>استجابة سريعة</strong>
+                  <span>نركز على الوصول إليك بأسرع وقت ممكن.</span>
+                </div>
+              </div>
+
+              <div class="feature">
+                <div class="check">✓</div>
+                <div>
+                  <strong>أسلوب احترافي</strong>
+                  <span>خدمة منظمة واهتمام بتفاصيل المشكلة.</span>
+                </div>
+              </div>
+
+              <div class="feature">
+                <div class="check">✓</div>
+                <div>
+                  <strong>تواصل مباشر</strong>
+                  <span>اتصال أو واتساب مباشرة مع فريق الخدمة.</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- خطوات العمل -->
+    <section class="steps" id="steps">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">طريقة العمل</div>
+          <h2>أربع خطوات فقط</h2>
+          <p>طلب الخدمة أصبح أسهل من أي وقت مضى.</p>
+        </div>
+
+        <div class="steps-grid">
+
+          <div class="step">
+            <div class="step-number">01</div>
+            <h3>أرسل طلبك</h3>
+            <p>أدخل بياناتك ونوع الخدمة المطلوبة.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">02</div>
+            <h3>نتواصل معك</h3>
+            <p>سيتم إرسال تفاصيل طلبك مباشرة عبر واتساب.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">03</div>
+            <h3>تحديد الموقع</h3>
+            <p>شارك موقعك مع الفني لتسهيل الوصول إليك.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">04</div>
+            <h3>نصل إليك</h3>
+            <p>يصل إليك الفني لتقديم الخدمة المطلوبة.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>جاهز نساعدك؟</h2>
+            <p>لا تضيع وقتك... اطلب الخدمة الآن.</p>
+          </div>
+
+          <div class="cta-buttons">
+            <button class="btn btn-gold" onclick="openModal()">
+              🚗 طلب خدمة
+            </button>
+
+            <a class="btn btn-outline" href="https://wa.me/966575516090" target="_blank">
+              💬 واتساب
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div>
+          <div class="logo">
+            <div class="logo-icon">A</div>
+            <div class="logo-text">
+              <strong>أوتو لاكشري</strong>
+              <small>AUTO LUXURY</small>
+            </div>
+          </div>
+
+          <p style="margin-top:18px;">
+            ميكانيكي متنقل وإصلاح إطارات للسيارات.
+            نصل إليك ونقدم لك المساعدة التي تحتاجها في موقعك.
+          </p>
+        </div>
+
+        <div>
+          <h3>روابط سريعة</h3>
+          <a href="#home">الرئيسية</a>
+          <a href="#services">خدماتنا</a>
+          <a href="#why">لماذا نحن</a>
+          <a href="#steps">طريقة العمل</a>
+        </div>
+
+        <div>
+          <h3>تواصل معنا</h3>
+          <a href="tel:+966575516090">☎ +966 57 551 6090</a>
+          <a href="https://wa.me/966575516090" target="_blank">💬 واتساب</a>
+          <a href="#" onclick="openModal();return false;">🚗 طلب خدمة</a>
+        </div>
+
+      </div>
+
+      <div class="copyright">
+        © 2026 أوتو لاكشري — جميع الحقوق محفوظة
+      </div>
+    </div>
+  </footer>
+
+  <!-- الأزرار العائمة -->
+  <div class="floating">
+    <a class="float-btn whatsapp"
+       href="https://wa.me/966575516090"
+       target="_blank"
+       aria-label="واتساب">◉</a>
+
+    <a class="float-btn phone"
+       href="tel:+966575516090"
+       aria-label="اتصال">☎</a>
+  </div>
+
+  <!-- زر العودة للأعلى -->
+  <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- نافذة طلب الخدمة -->
+  <div class="modal" id="serviceModal">
+    <div class="modal-box">
+
+      <button class="close-modal" onclick="closeModal()">×</button>
+
+      <h2 class="modal-title">طلب خدمة</h2>
+      <p class="modal-subtitle">
+        أدخل بياناتك وسيتم تجهيز الطلب وإرساله مباشرة إلى واتساب.
+      </p>
+
+      <form id="serviceForm">
+
+        <div class="form-group">
+          <label for="customerName">الاسم بالكامل</label>
+          <input
+            class="form-control"
+            type="text"
+            id="customerName"
+            placeholder="اكتب اسمك بالكامل"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">رقم الجوال</label>
+          <input
+            class="form-control"
+            type="tel"
+            id="customerPhone"
+            placeholder="مثال: 05xxxxxxxx"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="serviceType">نوع الخدمة</label>
+          <select class="form-control" id="serviceType" required>
+            <option value="">اختر نوع الخدمة</option>
+            <option value="ميكانيكي متنقل">ميكانيكي متنقل</option>
+            <option value="إصلاح إطار">إصلاح إطار</option>
+            <option value="تغيير إطار">تغيير إطار</option>
+            <option value="اشتراك بطارية">اشتراك بطارية</option>
+            <option value="فحص كهرباء السيارة">فحص كهرباء السيارة</option>
+            <option value="خدمة طوارئ">خدمة طوارئ</option>
+            <option value="أخرى">خدمة أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="customerNote">ملاحظتك</label>
+          <textarea
+            class="form-control"
+            id="customerNote"
+            placeholder="اكتب تفاصيل المشكلة أو أي ملاحظة مهمة..."></textarea>
+        </div>
+
+        <button class="btn btn-gold submit-btn" type="submit">
+          💬 إرسال الطلب عبر واتساب
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- رسالة صغيرة -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================
+       إعدادات الموقع
+    ========================= */
+
+    const OWNER_PHONE = "966575516090";
+
+    /* شاشة التحميل */
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const loader = document.getElementById("loader");
+        loader.style.opacity = "0";
+
+        setTimeout(() => {
+          loader.style.display = "none";
+        }, 700);
+      }, 700);
+    });
+
+    /* القائمة في الجوال */
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+      menuBtn.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+      });
+    });
+
+    /* نافذة طلب الخدمة */
+    const modal = document.getElementById("serviceModal");
+
+    function openModal() {
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+
+      setTimeout(() => {
+        document.getElementById("customerName").focus();
+      }, 250);
+    }
+
+    function closeModal() {
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    /* إرسال الطلب إلى واتساب */
+    const serviceForm = document.getElementById("serviceForm");
+
+    serviceForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const service = document.getElementById("serviceType").value;
+      const note = document.getElementById("customerNote").value.trim();
+
+      if (!name || !phone || !service) {
+        showToast("يرجى تعبئة جميع الحقول المطلوبة");
+        return;
+      }
+
+      const message =
+`🚗 *طلب خدمة جديد - أوتو لاكشري*
+
+👤 *الاسم:* ${name}
+📱 *رقم الجوال:* ${phone}
+🔧 *نوع الخدمة:* ${service}
+📝 *الملاحظات:* ${note || "لا توجد ملاحظات"}
+
+━━━━━━━━━━━━━━
+تم إرسال الطلب من موقع أوتو لاكشري.`;
+
+      const whatsappURL =
+        "https://wa.me/" +
+        OWNER_PHONE +
+        "?text=" +
+        encodeURIComponent(message);
+
+      showToast("جاري تجهيز طلبك...");
+
+      setTimeout(() => {
+        window.open(whatsappURL, "_blank");
+        closeModal();
+        serviceForm.reset();
+      }, 600);
+    });
+
+    /* Toast */
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(window.toastTimer);
+
+      window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    /* زر العودة للأعلى */
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 500) {
+        topBtn.classList.add("visible");
+      } else {
+        topBtn.classList.remove("visible");
+      }
+    });
+
+    /* ظهور العناصر أثناء النزول */
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(
+      ".service-card, .step, .feature, .why-content, .luxury-box, .cta-box"
+    ).forEach(element => {
+      element.style.opacity = "0";
+      element.style.transform = "translateY(25px)";
+      element.style.transition = "opacity .7s ease, transform .7s ease";
+      observer.observe(element);
+    });
+
+    /* تأثير حركة بسيط عند تحريك الماوس */
+    document.querySelectorAll(".service-card").forEach(card => {
+      card.addEventListener("mousemove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const rotateX = ((y / rect.height) - 0.5) * -3;
+        const rotateY = ((x / rect.width) - 0.5) * 3;
+
+        card.style.transform =
+          `translateY(-8px) perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+  </script>
+
+</body>
+</html>
